@@ -265,7 +265,7 @@
         const pRel = act.presion_relativa !== undefined && act.presion_relativa !== null ? act.presion_relativa : (act.presion && act.presion > 900 ? act.presion : null);
         const pAbs = act.presion_absoluta !== undefined && act.presion_absoluta !== null ? act.presion_absoluta : (act.presion && act.presion < 900 ? act.presion : null);
         
-        // Número principal (Grande): Presión Absoluta real en la estación (~847 hPa a 1520 msnm)
+        // Número principal (Grande): Presión Absoluta real en la estación (~840 hPa a 1520 msnm)
         document.getElementById('presion-val').innerText = pAbs !== null ? pAbs.toFixed(1) : '--';
         // Subtexto (Pequeño): Presión Relativa reducida a nivel del mar (~1010 hPa)
         const elPresRel = document.getElementById('presion-rel-val');

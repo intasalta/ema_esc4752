@@ -32,19 +32,17 @@ HEADERS = {
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-def calcular_presion_absoluta(p_rel, temp_c, altitud=STATION_ALTITUDE):
+def calcular_presion_absoluta(p_rel, temp_c=None, altitud=STATION_ALTITUDE):
     """
-    Calcula la Presión Absoluta (Pabs) a partir de la Presión Relativa (Prel),
-    la altitud (h en msnm) y la temperatura (°C) según la fórmula barométrica:
-    Pabs = Prel * (1 - (0.0065 * h) / (T + 0.0065 * h + 273.15)) ^ 5.257
+    Calcula la Presión Absoluta (Pabs) a partir de la Presión Relativa (Prel)
+    reportada por consolas DAZA / EasyWeather usando la Atmósfera Estándar (ISA, T0 = 288.15 K):
+    Pabs = Prel * (1 - (0.0065 * h) / 288.15) ^ 5.255
     """
     if p_rel is None:
         return None
     try:
-        t = float(temp_c) if temp_c is not None else 15.0
         h = float(altitud)
-        term = (0.0065 * h) / (t + 0.0065 * h + 273.15)
-        factor = (1.0 - term) ** 5.257
+        factor = (1.0 - (0.0065 * h) / 288.15) ** 5.255
         return round(float(p_rel) * factor, 1)
     except Exception as e:
         print(f"[!] Error al calcular presión absoluta: {e}")
@@ -366,15 +364,17 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos):
             with open(csv_path, "r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 for r in reader:
-                    # Retrocompatibilidad si existían campos viejos
+                    # Retrocompatibilidad y recálculo consistente de Presion_Abs con fórmula ISA
                     if "Presion_Abs_Max" not in r or not r.get("Presion_Abs_Max"):
                         p_rel_max = float(r.get("Presion_Max") or 1013.0)
                         p_rel_min = float(r.get("Presion_Min") or 1013.0)
-                        t_med = float(r.get("Temp_Media") or 15.0)
-                        r["Presion_Abs_Max"] = calcular_presion_absoluta(p_rel_max, t_med, STATION_ALTITUDE)
-                        r["Presion_Abs_Min"] = calcular_presion_absoluta(p_rel_min, t_med, STATION_ALTITUDE)
+                        r["Presion_Abs_Max"] = calcular_presion_absoluta(p_rel_max, None, STATION_ALTITUDE)
+                        r["Presion_Abs_Min"] = calcular_presion_absoluta(p_rel_min, None, STATION_ALTITUDE)
                         r["Presion_Rel_Max"] = p_rel_max
                         r["Presion_Rel_Min"] = p_rel_min
+                    elif r.get("Presion_Rel_Max") and r.get("Presion_Rel_Min"):
+                        r["Presion_Abs_Max"] = calcular_presion_absoluta(float(r["Presion_Rel_Max"]), None, STATION_ALTITUDE)
+                        r["Presion_Abs_Min"] = calcular_presion_absoluta(float(r["Presion_Rel_Min"]), None, STATION_ALTITUDE)
                     filas[r["Fecha"]] = r
         except Exception as e:
             print(f"[!] Error al leer CSV existente: {e}")
