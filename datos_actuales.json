@@ -9,17 +9,17 @@
     "longitud": -65.632192,
     "elevacion_m": 1520.0,
     "software": "DAZA Wireless Weather Station",
-    "actualizado_utc": "2026-12-03T10:01:12Z",
-    "actualizado_local": "2026-12-03 07:01:12",
-    "epoch": 1796292072,
+    "actualizado_utc": "2026-12-03T10:15:11Z",
+    "actualizado_local": "2026-12-03 07:15:11",
+    "epoch": 1796292911,
     "estado_qc": -1
   },
   "clima_actual": {
-    "temperatura": 14.4,
-    "sensacion_termica": 14.4,
-    "indice_calor": 14.4,
-    "punto_rocio": 13.5,
-    "humedad": 94.0,
+    "temperatura": 14.5,
+    "sensacion_termica": 14.5,
+    "indice_calor": 14.5,
+    "punto_rocio": 13.4,
+    "humedad": 93.0,
     "presion": 1012.53,
     "presion_relativa": 1012.53,
     "presion_absoluta": 842.9,
@@ -28,14 +28,14 @@
     "viento_direccion_grados": 315,
     "viento_direccion_cardinal": "NW",
     "lluvia_tasa": null,
-    "lluvia_hoy": 0.25,
+    "lluvia_hoy": 1.02,
     "radiacion_solar": null,
     "uv": null
   },
   "extremos_hoy": {
     "temperatura_max": 15.5,
     "temperatura_min": 14.4,
-    "temperatura_media": 15.5,
+    "temperatura_media": 14.9,
     "humedad_max": 93.4,
     "humedad_min": 84.8,
     "presion_max": 1013.55,
@@ -46,6 +46,6 @@
     "presion_abs_min": 842.1,
     "viento_maximo": 6.1,
     "rafaga_maxima": 7.2,
-    "lluvia_total": 0.25
+    "lluvia_total": 1.02
   }
 }
