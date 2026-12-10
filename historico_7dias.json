@@ -6845,5 +6845,46 @@
       "precipRate": null,
       "precipTotal": 0.0
     }
+  },
+  {
+    "stationID": "ICAMPO519",
+    "tz": "America/Argentina/Salta",
+    "obsTimeUtc": "2026-12-10T02:15:00Z",
+    "obsTimeLocal": "2026-12-09 23:15:00",
+    "epoch": 1796868900,
+    "lat": -24.911553,
+    "lon": -65.632192,
+    "solarRadiationHigh": null,
+    "uvHigh": null,
+    "winddirAvg": 322,
+    "humidityHigh": 72.0,
+    "humidityLow": 71.0,
+    "humidityAvg": 71.5,
+    "qcStatus": -1,
+    "metric": {
+      "tempHigh": 22.3,
+      "tempLow": 22.2,
+      "tempAvg": 22.3,
+      "windspeedHigh": 3.5,
+      "windspeedLow": 1.1,
+      "windspeedAvg": 2.6,
+      "windgustHigh": 7.2,
+      "windgustLow": 2.6,
+      "windgustAvg": 4.9,
+      "dewptHigh": 17.0,
+      "dewptLow": 16.7,
+      "dewptAvg": 16.8,
+      "windchillHigh": 22.3,
+      "windchillLow": 22.2,
+      "windchillAvg": 22.3,
+      "heatindexHigh": 22.4,
+      "heatindexLow": 22.4,
+      "heatindexAvg": 22.4,
+      "pressureMax": 1003.73,
+      "pressureMin": 1003.39,
+      "pressureTrend": 1.36,
+      "precipRate": null,
+      "precipTotal": 0.0
+    }
   }
 ]
