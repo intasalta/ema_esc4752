@@ -9,9 +9,9 @@
     "longitud": -65.632192,
     "elevacion_m": 1520.0,
     "software": "DAZA Wireless Weather Station",
-    "actualizado_utc": "2026-12-19T18:14:29Z",
-    "actualizado_local": "2026-12-19 15:14:29",
-    "epoch": 1797704069,
+    "actualizado_utc": "2026-12-19T18:30:26Z",
+    "actualizado_local": "2026-12-19 15:30:26",
+    "epoch": 1797705026,
     "estado_qc": -1
   },
   "clima_actual": {
@@ -25,8 +25,8 @@
     "presion_absoluta": 835.0,
     "viento_velocidad": 1.1,
     "viento_rafaga": 3.5,
-    "viento_direccion_grados": 248,
-    "viento_direccion_cardinal": "WSW",
+    "viento_direccion_grados": 270,
+    "viento_direccion_cardinal": "W",
     "lluvia_tasa": null,
     "lluvia_hoy": 0.0,
     "radiacion_solar": null,
